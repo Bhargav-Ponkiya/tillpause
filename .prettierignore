@@ -1,0 +1,4 @@
+package-lock.json
+proof/
+workflows/*.json
+results/

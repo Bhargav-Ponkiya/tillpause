@@ -1,0 +1,103 @@
+{
+  "id": "tillpauseFailed001",
+  "name": "Failed run",
+  "active": false,
+  "nodes": [
+    {
+      "id": "tillpauseFailed001-0",
+      "name": "A run failed",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "tillpauseFailed001-1",
+      "name": "Close the request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        -100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://desk:4300/steps/failed",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ executionId: $json.execution?.id, step: $json.execution?.lastNodeExecuted }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "tillpauseStepKey1",
+          "name": "Step key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "tillpauseFailed001-2",
+      "name": "Tell PulseBoard",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost/ingest/logs",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ logs: [{\n  level: 'error',\n  service: 'tillpause',\n  message: (($json.execution?.lastNodeExecuted ?? 'Workflow start') + ' failed after its last retry: ' + ($json.execution?.error?.message ?? $json.trigger?.error?.message ?? 'unknown error')).slice(0, 1000),\n  metadata: { workflow: $json.workflow?.name, executionId: $json.execution?.id, step: $json.execution?.lastNodeExecuted },\n}] }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "tillpausePulse001",
+          "name": "PulseBoard key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "A run failed": {
+      "main": [
+        [
+          {
+            "node": "Close the request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Tell PulseBoard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
