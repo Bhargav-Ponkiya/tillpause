@@ -1,0 +1,133 @@
+{
+  "label": "default-1gb-1",
+  "when": "2026-12-25T15:51:29.709Z",
+  "settings": [
+    "PROOF_MEMORY=1g"
+  ],
+  "steps": {
+    "startup": {
+      "secondsToReady": 6.415,
+      "samples": 11,
+      "neededMedianMB": 328,
+      "neededMaxMB": 619,
+      "totalMaxMB": 641,
+      "peakSinceStartMB": 684,
+      "cpuSeconds": 9.3,
+      "oomKills": 0
+    },
+    "idle": {
+      "samples": 117,
+      "neededMedianMB": 391,
+      "neededMaxMB": 606,
+      "totalMaxMB": 657,
+      "peakSinceStartMB": 684,
+      "cpuSeconds": 1.7,
+      "oomKills": 0
+    },
+    "1 at once, to approval": {
+      "seconds": 1.769,
+      "accepted": 1,
+      "samples": 3,
+      "neededMedianMB": 409,
+      "neededMaxMB": 411,
+      "totalMaxMB": 462,
+      "peakSinceStartMB": 684,
+      "cpuSeconds": 0,
+      "oomKills": 0
+    },
+    "1 at once, approved": {
+      "seconds": 0.354,
+      "codes": [
+        200
+      ],
+      "finishedOnce": 1,
+      "samples": 5,
+      "neededMedianMB": 412,
+      "neededMaxMB": 416,
+      "totalMaxMB": 467,
+      "peakSinceStartMB": 684,
+      "cpuSeconds": 0.1,
+      "oomKills": 0
+    },
+    "10 at once, to approval": {
+      "seconds": 1.882,
+      "accepted": 10,
+      "samples": 3,
+      "neededMedianMB": 447,
+      "neededMaxMB": 447,
+      "totalMaxMB": 498,
+      "peakSinceStartMB": 684,
+      "cpuSeconds": 0,
+      "oomKills": 0
+    },
+    "10 at once, approved": {
+      "seconds": 0.539,
+      "codes": [
+        200
+      ],
+      "finishedOnce": 10,
+      "samples": 5,
+      "neededMedianMB": 436,
+      "neededMaxMB": 436,
+      "totalMaxMB": 488,
+      "peakSinceStartMB": 684,
+      "cpuSeconds": 0.1,
+      "oomKills": 0
+    },
+    "30 at once, to approval": {
+      "seconds": 2.366,
+      "accepted": 30,
+      "samples": 5,
+      "neededMedianMB": 506,
+      "neededMaxMB": 521,
+      "totalMaxMB": 572,
+      "peakSinceStartMB": 684,
+      "cpuSeconds": 1.5,
+      "oomKills": 0
+    },
+    "30 at once, approved": {
+      "seconds": 1.22,
+      "codes": [
+        200
+      ],
+      "finishedOnce": 30,
+      "samples": 6,
+      "neededMedianMB": 484,
+      "neededMaxMB": 508,
+      "totalMaxMB": 559,
+      "peakSinceStartMB": 684,
+      "cpuSeconds": 1.5,
+      "oomKills": 0
+    },
+    "restart": {
+      "stopSeconds": 0.915,
+      "secondsToReady": 6.948,
+      "samples": 12,
+      "neededMedianMB": 358,
+      "neededMaxMB": 642,
+      "totalMaxMB": 675,
+      "peakSinceStartMB": 699,
+      "cpuSeconds": 10.3,
+      "oomKills": 0
+    },
+    "approved after the restart": {
+      "runs": 5,
+      "seconds": 0.763,
+      "codes": [
+        200
+      ],
+      "finishedOnce": 5,
+      "samples": 6,
+      "neededMedianMB": 575,
+      "neededMaxMB": 579,
+      "totalMaxMB": 631,
+      "peakSinceStartMB": 699,
+      "cpuSeconds": 1,
+      "oomKills": 0
+    },
+    "same link used twice": {
+      "status": 409,
+      "timesFinished": 1
+    }
+  }
+}

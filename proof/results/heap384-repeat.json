@@ -1,0 +1,20 @@
+{
+  "label": "heap384-repeat",
+  "when": "2026-12-25T15:56:40.612Z",
+  "settings": [
+    "PROOF_NODE_OPTIONS=--max-old-space-size=384"
+  ],
+  "steps": {
+    "failed": {
+      "message": "n8n stopped while waiting for: n8n ready\n",
+      "samples": 9,
+      "neededMedianMB": 204,
+      "neededMaxMB": 510,
+      "totalMaxMB": 512,
+      "peakSinceStartMB": 512,
+      "cpuSeconds": 7.6,
+      "oomKills": 0
+    },
+    "container": "{\"Status\":\"exited\",\"Running\":false,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":true,\"Dead\":false,\"Pid\":0,\"ExitCode\":137,\"Error\":\"\",\"StartedAt\":\"2026-12-25T15:56:56.340194282Z\",\"FinishedAt\":\"2026-12-25T15:57:01.132810022Z\"}"
+  }
+}

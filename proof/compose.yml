@@ -1,0 +1,53 @@
+# Measures whether n8n fits a 512 MB free host. Local only: every value here is a throwaway test value.
+# Run it through measure.mjs, which sets the limits.
+name: n8n-proof
+
+x-n8n: &n8n
+  image: n8nio/n8n:3.7.6
+  environment: &env
+    DB_TYPE: postgresdb
+    DB_POSTGRESDB_HOST: postgres
+    DB_POSTGRESDB_DATABASE: n8n
+    DB_POSTGRESDB_USER: n8n
+    DB_POSTGRESDB_PASSWORD: local-test-only
+    N8N_ENCRYPTION_KEY: local-test-only
+    N8N_WEBHOOK_URL: http://localhost:5688/
+    N8N_DIAGNOSTICS_ENABLED: 'false'
+    N8N_VERSION_NOTIFICATIONS_ENABLED: 'false'
+    N8N_RUNNERS_MAX_CONCURRENCY: ${PROOF_RUNNER_CONCURRENCY:-10}
+    N8N_TEMPLATES_ENABLED: 'false'
+    N8N_DISABLE_UI: ${PROOF_DISABLE_UI:-false}
+    N8N_DISABLED_MODULES: ${PROOF_DISABLED_MODULES:-}
+    NODE_OPTIONS: ${PROOF_NODE_OPTIONS:-}
+    N8N_RUNNERS_MAX_OLD_SPACE_SIZE: ${PROOF_RUNNER_HEAP:-}
+  volumes: ['./:/proof:ro']
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: n8n, POSTGRES_PASSWORD: local-test-only, POSTGRES_DB: n8n }
+    healthcheck: { test: ['CMD-SHELL', 'pg_isready -U n8n'], interval: 1s, retries: 60 }
+
+  # Stands in for the model, the shop and the inbox that receives the approval link.
+  stub:
+    image: n8nio/n8n:3.7.6
+    entrypoint: ['node', '/proof/stub.mjs']
+    volumes: ['./:/proof:ro']
+    ports: ['127.0.0.1:5689:5689']
+
+  # Migrations and the import run here, outside the memory limit under test.
+  setup:
+    <<: *n8n
+    profiles: [setup]
+    environment: { <<: *env, NODE_OPTIONS: '' }
+    entrypoint: ['sh', '-c', 'n8n import:workflow --input=/proof/workflow.json && n8n publish:workflow --id=proofApproval0001']
+    depends_on: { postgres: { condition: service_healthy } }
+
+  # The n8n container has no volume of its own, like a host with a temporary disk.
+  n8n:
+    <<: *n8n
+    ports: ['127.0.0.1:5688:5678']
+    mem_limit: ${PROOF_MEMORY:-512m}
+    memswap_limit: ${PROOF_MEMORY:-512m}
+    cpus: ${PROOF_CPUS:-0}
+    depends_on: { postgres: { condition: service_healthy } }

@@ -1,0 +1,118 @@
+{
+  "label": "tuned-render-cpu-1",
+  "when": "2026-12-25T15:29:10.815Z",
+  "settings": [
+    "PROOF_CPUS=0.1",
+    "PROOF_DISABLED_MODULES=inbox,agents,agent-evals,insights,external-secrets,community-packages,data-table,oauth-server,mcp,mcp-discovery,provisioning,breaking-changes,source-control,promotions,dynamic-credentials,chat-hub,sso-oidc,sso-saml,log-streaming,ldap,quick-connect,workflow-builder,favorites,redaction,instance-registry,instance-ai,mcp-registry,mcp-guard,otel,token-exchange,instance-version-history,encryption-key-manager,oauth-jwe,runtime-credentials,n8n-packages,workflow-reviews,engine-v2,policy-infrastructure,type-availability-policies,instance-reporting,inbound-auth-core,service-accounts,scim,skills,apps,knowledge,execution-limits,execution-ledger,mcp-servers,durable-leases,model-usage",
+    "PROOF_DISABLE_UI=true",
+    "PROOF_NODE_OPTIONS=--max-old-space-size=320",
+    "PROOF_RUNNER_HEAP=64"
+  ],
+  "steps": {
+    "startup": {
+      "secondsToReady": 159.084,
+      "samples": 306,
+      "neededMedianMB": 216,
+      "neededMaxMB": 401,
+      "totalMaxMB": 402,
+      "peakSinceStartMB": 402,
+      "cpuSeconds": 15.7,
+      "oomKills": 0
+    },
+    "idle": {
+      "samples": 117,
+      "neededMedianMB": 386,
+      "neededMaxMB": 415,
+      "totalMaxMB": 416,
+      "peakSinceStartMB": 416,
+      "cpuSeconds": 5.9,
+      "oomKills": 0
+    },
+    "1 at once, to approval": {
+      "seconds": 14.307,
+      "accepted": 1,
+      "samples": 28,
+      "neededMedianMB": 413,
+      "neededMaxMB": 421,
+      "totalMaxMB": 422,
+      "peakSinceStartMB": 422,
+      "cpuSeconds": 1.3,
+      "oomKills": 0
+    },
+    "1 at once, approved": {
+      "seconds": 1.095,
+      "codes": [
+        200
+      ],
+      "finishedOnce": 1,
+      "samples": 6,
+      "neededMedianMB": 416,
+      "neededMaxMB": 418,
+      "totalMaxMB": 418,
+      "peakSinceStartMB": 422,
+      "cpuSeconds": 0.1,
+      "oomKills": 0
+    },
+    "10 at once, to approval": {
+      "seconds": 12.943,
+      "accepted": 10,
+      "samples": 25,
+      "neededMedianMB": 435,
+      "neededMaxMB": 451,
+      "totalMaxMB": 452,
+      "peakSinceStartMB": 453,
+      "cpuSeconds": 1.2,
+      "oomKills": 0
+    },
+    "10 at once, approved": {
+      "seconds": 10.791,
+      "codes": [
+        200
+      ],
+      "finishedOnce": 10,
+      "samples": 24,
+      "neededMedianMB": 439,
+      "neededMaxMB": 448,
+      "totalMaxMB": 449,
+      "peakSinceStartMB": 453,
+      "cpuSeconds": 1,
+      "oomKills": 0
+    },
+    "30 at once, to approval": {
+      "seconds": 35.695,
+      "accepted": 30,
+      "samples": 70,
+      "neededMedianMB": 441,
+      "neededMaxMB": 500,
+      "totalMaxMB": 502,
+      "peakSinceStartMB": 502,
+      "cpuSeconds": 3.5,
+      "oomKills": 0
+    },
+    "30 at once, approved": {
+      "seconds": 22.801,
+      "codes": [
+        200
+      ],
+      "finishedOnce": 30,
+      "samples": 48,
+      "neededMedianMB": 450,
+      "neededMaxMB": 492,
+      "totalMaxMB": 493,
+      "peakSinceStartMB": 502,
+      "cpuSeconds": 2.4,
+      "oomKills": 0
+    },
+    "failed": {
+      "message": "Timed out after 300 s: restart waiting\n",
+      "samples": 580,
+      "neededMedianMB": 355,
+      "neededMaxMB": 491,
+      "totalMaxMB": 493,
+      "peakSinceStartMB": 502,
+      "cpuSeconds": 4.2,
+      "oomKills": 0
+    },
+    "container": "{\"Status\":\"running\",\"Running\":true,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":242625,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"2026-12-25T15:29:27.50249556Z\",\"FinishedAt\":\"0001-01-01T00:00:00Z\"}"
+  }
+}

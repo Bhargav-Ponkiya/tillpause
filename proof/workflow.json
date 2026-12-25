@@ -1,0 +1,193 @@
+[
+  {
+    "id": "proofApproval0001",
+    "name": "Proof: approval",
+    "active": false,
+    "nodes": [
+      {
+        "id": "node-0",
+        "name": "Request",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "proof",
+          "responseMode": "onReceived",
+          "options": {}
+        },
+        "position": [
+          0,
+          0
+        ],
+        "webhookId": "proof-0"
+      },
+      {
+        "id": "node-1",
+        "name": "Check rules",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "parameters": {
+          "jsCode": "const { id, amount } = $input.first().json.body;\nreturn [{ json: { id, amount, needsApproval: amount > 20 } }];"
+        },
+        "position": [
+          220,
+          0
+        ]
+      },
+      {
+        "id": "node-2",
+        "name": "Model",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "parameters": {
+          "method": "POST",
+          "url": "http://stub:5689/model",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ id: $json.id }) }}",
+          "options": {}
+        },
+        "position": [
+          440,
+          0
+        ]
+      },
+      {
+        "id": "node-3",
+        "name": "Ask for approval",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "parameters": {
+          "method": "POST",
+          "url": "http://stub:5689/waiting",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ id: $('Check rules').first().json.id, resumeUrl: $execution.resumeUrl }) }}",
+          "options": {}
+        },
+        "position": [
+          660,
+          0
+        ]
+      },
+      {
+        "id": "node-4",
+        "name": "Wait for approval",
+        "type": "n8n-nodes-base.wait",
+        "typeVersion": 1.1,
+        "parameters": {
+          "resume": "webhook",
+          "httpMethod": "POST",
+          "options": {}
+        },
+        "position": [
+          880,
+          0
+        ],
+        "webhookId": "proof-4"
+      },
+      {
+        "id": "node-5",
+        "name": "Record decision",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "parameters": {
+          "jsCode": "return [{ json: { id: $('Check rules').first().json.id, decision: $input.first().json.body.decision } }];"
+        },
+        "position": [
+          1100,
+          0
+        ]
+      },
+      {
+        "id": "node-6",
+        "name": "Finish",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "parameters": {
+          "method": "POST",
+          "url": "http://stub:5689/done",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify($json) }}",
+          "options": {}
+        },
+        "position": [
+          1320,
+          0
+        ]
+      }
+    ],
+    "connections": {
+      "Request": {
+        "main": [
+          [
+            {
+              "node": "Check rules",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Check rules": {
+        "main": [
+          [
+            {
+              "node": "Model",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Model": {
+        "main": [
+          [
+            {
+              "node": "Ask for approval",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Ask for approval": {
+        "main": [
+          [
+            {
+              "node": "Wait for approval",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Wait for approval": {
+        "main": [
+          [
+            {
+              "node": "Record decision",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Record decision": {
+        "main": [
+          [
+            {
+              "node": "Finish",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1"
+    }
+  }
+]

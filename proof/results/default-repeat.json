@@ -1,0 +1,18 @@
+{
+  "label": "default-repeat",
+  "when": "2026-12-25T15:56:06.375Z",
+  "settings": [],
+  "steps": {
+    "failed": {
+      "message": "n8n stopped while waiting for: n8n ready\n",
+      "samples": 10,
+      "neededMedianMB": 246,
+      "neededMaxMB": 424,
+      "totalMaxMB": 506,
+      "peakSinceStartMB": 506,
+      "cpuSeconds": 10.2,
+      "oomKills": 0
+    },
+    "container": "{\"Status\":\"exited\",\"Running\":false,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":0,\"ExitCode\":134,\"Error\":\"\",\"StartedAt\":\"2026-12-25T15:56:22.364596667Z\",\"FinishedAt\":\"2026-12-25T15:56:27.986513938Z\"}"
+  }
+}
