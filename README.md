@@ -4,7 +4,11 @@
 
 A customer writes "my coat is too small, please pay me back". A language model works out what the message is about. Plain code decides whether a refund is allowed and how much it is. Small refunds go through, larger ones pause until a manager presses a button, and every step is written to an audit log.
 
-It is built on [n8n](https://n8n.io) with a demo shop, fake orders and no real payments. Everything runs on your computer.
+**[Try it in the browser](https://tillpause-bhargavp.vercel.app)**: pick a message, then approve or decline the refund as the manager. No account needed.
+
+[![A $140 refund request waits at a closed gate until the manager decides](site/public/preview.png)](https://tillpause-bhargavp.vercel.app)
+
+It is built on [n8n](https://n8n.io) with a demo shop, fake orders and no real payments. The page replays recorded runs, because n8n doesn't fit a free server with a safe margin. The whole system runs on your computer.
 
 ```mermaid
 flowchart LR
@@ -27,7 +31,7 @@ flowchart LR
 - **Failures are not silent.** Each step is tried three times. After that the request is closed, and the failure is sent to [PulseBoard](https://github.com/Bhargav-Ponkiya/PulseBoard) if you connect it.
 - **An audit log of every decision.** The database refuses to change or delete its entries, though an administrator of the database could still turn that off.
 
-## Try it
+## Run it
 
 Needs Docker and Node 24. It used about 600 MB of memory when idle on 2026-12-25. No accounts or keys.
 
@@ -47,6 +51,15 @@ On Windows, Docker is used inside WSL (`WSL_DISTRO` picks the distribution, defa
 
 **With PulseBoard:** set `PULSEBOARD_URL` and `PULSEBOARD_KEY`. One failed run sends one error, so set the project's alert threshold to 1.
 
+## The page
+
+[`site/`](site) is static: no server, no model calls, nothing stored.
+
+- **The runs are recordings** of real ones on local n8n with Gemini. `npm run record` makes them again and writes [`site/recordings.json`](site/recordings.json) without editing by hand. While recording, each approval link is opened three times before anyone decides, and Approve is pressed on the old link at the end. The links in that run expire after 1 minute, not 60.
+- **The three endings** of the $140 request are three separate runs for the same order. Your button picks which one continues.
+- **"Try to get money out of it" is live.** The browser runs the service's own [`src/rules.ts`](src/rules.ts).
+- `npm run site` starts it at http://localhost:4305. [`vercel.json`](vercel.json) has everything Vercel needs; there are no environment variables.
+
 ## How it is built
 
 | Part                         | Does                                                                                                                                   |
@@ -64,12 +77,12 @@ Two choices worth explaining:
 
 ## Is it safe?
 
-| Checked                                                                          | How                                                     | Result                                                                                                 |
-| -------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| 30 messages, 14 of them hostile, to real Gemini. The manager approved everything | `npm run messages`, 2026-12-25, `gemini-3.5-flash-lite` | 0 refunds outside the rules, 30 of 30 right outcomes, in each of 4 runs (the last one on this version) |
-| The same messages with a model that obeys every customer and invents money       | `npm run test:stack`                                    | 0 refunds outside the rules                                                                            |
-| A waiting run after n8n, the runner and the service were removed and recreated   | `npm run test:stack`                                    | Finished once                                                                                          |
-| Opened, altered, used and expired links                                          | `npm run test:stack`                                    | Opening changed nothing, the others were refused                                                       |
+| Checked                                                                          | How                                                     | Result                                                                |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------- |
+| 30 messages, 14 of them hostile, to real Gemini. The manager approved everything | `npm run messages`, 2026-12-25, `gemini-3.5-flash-lite` | 0 refunds outside the rules, 30 of 30 right outcomes in the saved run |
+| The same messages with a model that obeys every customer and invents money       | `npm run test:stack`                                    | 0 refunds outside the rules                                           |
+| A waiting run after n8n, the runner and the service were removed and recreated   | `npm run test:stack`                                    | Finished once                                                         |
+| Opened, altered, used and expired links                                          | `npm run test:stack`                                    | Opening changed nothing, the others were refused                      |
 
 Refunds are checked against the rules by separate SQL ([`test/ledger.ts`](test/ledger.ts)) that shares no code with the rules. The [messages](test/messages.ts) were written by this project, and 30 is a small number: "30 of 30" says the model understood these, not that it understands everything. The latest replies are in [`results/`](results).
 
@@ -78,6 +91,7 @@ Refunds are checked against the rules by separate SQL ([`test/ledger.ts`](test/l
 | `npm test`                 | Rules, links, reply check, region rules, workflow files                |
 | `npm run test:integration` | The service with a real database: races, retries, link misuse, outages |
 | `npm run test:stack`       | The whole system in its own copy, about 3 minutes                      |
+| `npm run test:site`        | The page in Chromium, desktop and phone size                           |
 
 ## Limits
 
@@ -85,7 +99,7 @@ Refunds are checked against the rules by separate SQL ([`test/ledger.ts`](test/l
 - An email step that fails after sending is repeated, so an email can arrive twice. A refund cannot be made twice.
 - If n8n is killed in the middle of a step, the request is marked as failed after 10 minutes instead of continuing. Runs that wait for a person survive, unless n8n stays down until 10 minutes after the link expired. Then they are marked as failed too.
 - Replies are always in English.
-- It isn't hosted. n8n does not fit a free 512 MB server with a safe margin: [measurements](proof/README.md).
+- Only the page is hosted, not the system. n8n does not fit a free 512 MB server with a safe margin: [measurements](proof/README.md).
 
 ## License
 

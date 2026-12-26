@@ -2,3 +2,6 @@ package-lock.json
 proof/
 workflows/*.json
 results/
+dist/
+test-results/
+site/recordings.json

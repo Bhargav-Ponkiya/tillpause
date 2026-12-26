@@ -110,7 +110,7 @@ export function createApp(desk: Desk, config: Config): Server {
   async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
     const path = (req.url ?? '/').split('?')[0]!;
     const call = `${req.method} ${path}`;
-    if (call === 'GET /health') return sendJson(res, 200, { ok: true, model: config.model.provider });
+    if (call === 'GET /health') return sendJson(res, 200, { ok: true, model: config.model.provider, modelName: config.model.name });
     if (call === 'POST /api/shops') return sendJson(res, 201, await desk.openShop());
     if (call === 'POST /api/requests') {
       const blocked = desk.blockedRegion();

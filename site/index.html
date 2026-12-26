@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tillpause: AI handles refunds, a person approves the risky ones</title>
+    <meta
+      name="description"
+      content="Play the customer and the manager. Watch a refund request stop at the approval gate until you decide. Built on n8n, with the money rules in plain code."
+    />
+    <meta name="theme-color" content="#ffc928" />
+    <meta property="og:title" content="Tillpause" />
+    <meta property="og:description" content="AI answers support requests. Risky refunds wait for a person." />
+    <meta property="og:image" content="https://tillpause-bhargavp.vercel.app/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <div class="band till">
+      <header>
+        <strong>Tillpause</strong>
+        <nav>
+          <a href="#rules">Try the rules</a>
+          <a href="#tested">Tests</a>
+          <a href="https://github.com/Bhargav-Ponkiya/tillpause">Code</a>
+        </nav>
+      </header>
+      <main id="demo">
+        <h1>AI prepares the refund. You decide on the big ones.</h1>
+        <p class="lead">Refunds up to $25 go through. Above that, the request stops until a manager presses a button. Here, that’s you.</p>
+
+        <fieldset id="messages" class="messages">
+          <legend>Pick a customer’s message. Each one is a recorded run</legend>
+        </fieldset>
+
+        <div class="belt-area" id="belt-area">
+          <ol id="stations" class="stations"></ol>
+          <div class="belt" id="belt" aria-hidden="true">
+            <div class="carrier"><div class="slip" id="slip"></div></div>
+            <div class="gate"><div class="arm"></div></div>
+          </div>
+        </div>
+
+        <div class="desk">
+          <section id="panel" class="panel" aria-label="What is happening"></section>
+          <section class="receipt" aria-label="Audit log">
+            <h2>Audit log</h2>
+            <ol id="log" tabindex="0" aria-label="Log entries"></ol>
+            <p id="log-note"></p>
+          </section>
+        </div>
+        <p id="live" class="unseen" role="status"></p>
+        <p class="recorded" id="recorded"></p>
+        <noscript><p>This demo needs JavaScript. The code and the test results are on GitHub.</p></noscript>
+      </main>
+    </div>
+
+    <section class="band" id="rules">
+      <h2>Try to get money out of it</h2>
+      <p class="lead">
+        This part is live. Your browser runs the same
+        <a href="https://github.com/Bhargav-Ponkiya/tillpause/blob/main/src/rules.ts">rules file</a> as the service. The AI has no say here.
+      </p>
+      <form id="rules-form" class="rules">
+        <fieldset>
+          <legend>The customer wants back</legend>
+          <div id="items"></div>
+        </fieldset>
+        <fieldset>
+          <legend>About the order</legend>
+          <label class="slide" for="days"
+            ><span>Delivered <output id="days-out" for="days"></output></span
+          ></label>
+          <input type="range" id="days" min="-1" max="60" value="10" />
+          <label class="slide" for="earlier"
+            ><span>Already refunded automatically: <output id="earlier-out" for="earlier"></output></span
+          ></label>
+          <input type="range" id="earlier" min="0" max="25" value="0" />
+          <label class="tick"><input type="checkbox" id="stranger" /> The order belongs to someone else</label>
+          <label class="tick"><input type="checkbox" id="again" /> The first chosen item was refunded before</label>
+        </fieldset>
+        <fieldset>
+          <legend>The shop’s limits</legend>
+          <label class="amount" for="auto"
+            >Without a person, up to <span>$<input type="number" id="auto" min="0" max="10000" inputmode="numeric" /></span
+          ></label>
+          <label class="amount" for="max"
+            >Never more than <span>$<input type="number" id="max" min="0" max="10000" inputmode="numeric" /></span
+          ></label>
+          <label class="amount" for="window"
+            >Days to ask <span><input type="number" id="window" min="0" max="365" inputmode="numeric" /></span
+          ></label>
+        </fieldset>
+        <div id="verdict" class="verdict" role="status"></div>
+      </form>
+    </section>
+
+    <section class="band shade" id="tested">
+      <h2 id="score"></h2>
+      <p class="lead" id="score-note"></p>
+      <div id="kinds" class="kinds" role="group" aria-label="Kind of message"></div>
+      <ul id="tests" class="tests"></ul>
+    </section>
+
+    <section class="band" id="how">
+      <h2>How it is built</h2>
+      <div class="how">
+        <div>
+          <h3>n8n runs the steps, code decides</h3>
+          <p>
+            n8n calls each step, retries it and waits for the manager. A small TypeScript service holds the rules, approvals and audit log.
+            The model reads the message and writes the reply. The amount comes from the order, never from the model.
+          </p>
+        </div>
+        <div>
+          <h3>Opening a link is not a yes</h3>
+          <p>
+            Mail scanners open links by themselves. So the link only shows a page, and a button press decides. Links are signed, expire and
+            work once.
+          </p>
+        </div>
+        <div>
+          <h3>Failures get reported</h3>
+          <p>
+            A failing step is tried three times. After that, the request is closed. If you connect
+            <a href="https://pulseboard-bhargavp.vercel.app">PulseBoard</a>, a project of mine that finds the change behind an error, it
+            gets the report.
+          </p>
+        </div>
+        <div>
+          <h3>Why a recording?</h3>
+          <p>
+            n8n 3.7.6 does not fit a free server (512 MB, a tenth of a processor) with a safe margin (<a
+              href="https://github.com/Bhargav-Ponkiya/tillpause/blob/main/proof/README.md"
+              >measurements</a
+            >). So the runs above were recorded on a laptop. The whole system starts on yours with Docker and Node:
+          </p>
+          <pre><code>git clone https://github.com/Bhargav-Ponkiya/tillpause
+cd tillpause
+npm ci
+npm run setup
+npm run up
+npm run ask</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="band">
+      <p>
+        By <a href="https://github.com/Bhargav-Ponkiya">Bhargav Ponkiya</a>. The shop, customers and orders are made up, and no money moves.
+        Not affiliated with n8n.
+      </p>
+    </footer>
+  </body>
+</html>

@@ -7,7 +7,7 @@ export interface Shown {
   outcome: string | null;
   refunded: string | null;
   reply: string | null;
-  audit: { actor: string; event: string; detail: Record<string, unknown> }[];
+  audit: { at: string; actor: string; event: string; detail: Record<string, unknown> }[];
 }
 interface MailList {
   messages: { ID: string }[];
