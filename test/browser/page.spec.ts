@@ -37,7 +37,7 @@ test('nothing happens until the message is sent', async ({ page }) => {
   await expect(panel(page)).toContainText('Amara Osei writes');
   await page.waitForTimeout(1_500);
   await expect(page.locator('#stations [aria-current]')).toContainText('Message');
-  await expect(page.locator('#recorded')).toContainText('recordings of real runs');
+  await expect(page.locator('#recorded')).toContainText('Recorded on local n8n');
 });
 
 test('the request stops at the gate until the visitor approves', async ({ page }) => {

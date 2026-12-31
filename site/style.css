@@ -146,6 +146,10 @@ nav a {
   padding-block: 10px;
 }
 
+.replay {
+  margin-top: 8px;
+}
+
 .messages {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -530,6 +534,36 @@ input[type='number'] {
   color: var(--go);
 }
 
+.run {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: 32px 64px;
+  align-items: center;
+}
+.run img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.steps {
+  counter-reset: step;
+  margin-top: 24px;
+}
+.steps li {
+  counter-increment: step;
+}
+.steps li + li {
+  margin-top: 24px;
+}
+.steps h3::before {
+  content: counter(step) '. ';
+}
+.steps p {
+  margin-top: 8px;
+}
+
 .how {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -565,6 +599,7 @@ footer.band {
     grid-template-columns: 1fr 1fr;
   }
   .desk,
+  .run,
   .how {
     grid-template-columns: minmax(0, 1fr);
   }

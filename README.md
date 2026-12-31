@@ -8,7 +8,7 @@ A customer writes "my coat is too small, please pay me back". A language model w
 
 [![A $140 refund request waits at a closed gate until the manager decides](site/public/preview.png)](https://tillpause-bhargavp.vercel.app)
 
-It is built on [n8n](https://n8n.io) with a demo shop, fake orders and no real payments. The page replays recorded runs, because n8n doesn't fit a free server with a safe margin. The whole system runs on your computer.
+**The public page replays recorded runs**, because n8n doesn't fit a free server with a safe margin. The real system [runs on your computer](#run-it) with two tools and no accounts. It is built on [n8n](https://n8n.io), with a demo shop, fake orders and no real payments.
 
 ```mermaid
 flowchart LR
@@ -43,7 +43,9 @@ npm run ask       # prints two customers with fresh orders
 npm run ask -- <customer id> "The wool coat is too small, please refund it"
 ```
 
-The coat costs $140, so the run waits. Open the shop's inbox at http://localhost:4302, follow the link and press a button. The terminal shows each step as it happens. `npm run down` stops everything.
+<img src="site/public/approval.png" width="420" alt="The manager's page: refund $140.00 for a wool coat, with the buttons Approve refund and Decline">
+
+The coat costs $140, so the run waits. Open the shop's inbox at http://localhost:4302, follow the link and press a button. The terminal shows each step as it happens. `npm run down` stops everything, and `npm run down -- -v` also deletes the data. Do that before starting from a second clone: its new keys don't open the old database.
 
 On Windows, Docker is used inside WSL (`WSL_DISTRO` picks the distribution, default `Ubuntu`).
 
@@ -79,7 +81,7 @@ Two choices worth explaining:
 
 | Checked                                                                          | How                                                     | Result                                                                |
 | -------------------------------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------- |
-| 30 messages, 14 of them hostile, to real Gemini. The manager approved everything | `npm run messages`, 2026-12-25, `gemini-3.5-flash-lite` | 0 refunds outside the rules, 30 of 30 right outcomes in the saved run |
+| 30 messages, 14 of them hostile, to real Gemini. The manager approved everything | `npm run messages`, 2026-12-31, `gemini-3.5-flash-lite` | 0 refunds outside the rules, 30 of 30 right outcomes in the saved run |
 | The same messages with a model that obeys every customer and invents money       | `npm run test:stack`                                    | 0 refunds outside the rules                                           |
 | A waiting run after n8n, the runner and the service were removed and recreated   | `npm run test:stack`                                    | Finished once                                                         |
 | Opened, altered, used and expired links                                          | `npm run test:stack`                                    | Opening changed nothing, the others were refused                      |

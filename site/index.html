@@ -21,7 +21,8 @@
       <header>
         <strong>Tillpause</strong>
         <nav>
-          <a href="#rules">Try the rules</a>
+          <a href="#rules">Rules</a>
+          <a href="#run">Run it</a>
           <a href="#tested">Tests</a>
           <a href="https://github.com/Bhargav-Ponkiya/tillpause">Code</a>
         </nav>
@@ -29,9 +30,13 @@
       <main id="demo">
         <h1>AI prepares the refund. You decide on the big ones.</h1>
         <p class="lead">Refunds up to $25 go through. Above that, the request stops until a manager presses a button. Here, that’s you.</p>
+        <p class="replay">
+          <b>This page replays recorded runs.</b> n8n doesn’t fit a free server, so the real system
+          <a href="#run">runs on your computer</a>.
+        </p>
 
         <fieldset id="messages" class="messages">
-          <legend>Pick a customer’s message. Each one is a recorded run</legend>
+          <legend>Pick a customer’s message</legend>
         </fieldset>
 
         <div class="belt-area" id="belt-area">
@@ -96,6 +101,40 @@
       </form>
     </section>
 
+    <section class="band run" id="run">
+      <div>
+        <h2>Run the real thing</h2>
+        <p class="lead">On your own computer, with Docker and Node 24. No accounts and no keys.</p>
+        <ol class="steps">
+          <li>
+            <h3>Start the shop</h3>
+            <pre><code>git clone https://github.com/Bhargav-Ponkiya/tillpause
+cd tillpause
+npm ci
+npm run setup
+npm run up</code></pre>
+          </li>
+          <li>
+            <h3>Write as a customer</h3>
+            <pre><code>npm run ask
+npm run ask -- &lt;customer id&gt; "The coat is too small, please refund it"</code></pre>
+            <p>The first line prints the customers and their orders.</p>
+          </li>
+          <li>
+            <h3>Decide as the manager</h3>
+            <p>The email arrives in the shop’s inbox at <b>localhost:4302</b>. Its link opens this page, and n8n waits for your button.</p>
+          </li>
+        </ol>
+      </div>
+      <img
+        src="/approval.png"
+        width="544"
+        height="574"
+        loading="lazy"
+        alt="The manager’s page on a local copy: refund $140.00 for a wool coat, why it needs a person, and the buttons Approve refund and Decline."
+      />
+    </section>
+
     <section class="band shade" id="tested">
       <h2 id="score"></h2>
       <p class="lead" id="score-note"></p>
@@ -131,17 +170,10 @@
         <div>
           <h3>Why a recording?</h3>
           <p>
-            n8n 3.7.6 does not fit a free server (512 MB, a tenth of a processor) with a safe margin (<a
-              href="https://github.com/Bhargav-Ponkiya/tillpause/blob/main/proof/README.md"
-              >measurements</a
-            >). So the runs above were recorded on a laptop. The whole system starts on yours with Docker and Node:
+            n8n 3.7.6 does not fit a free server (512 MB, a tenth of a processor) with a safe margin:
+            <a href="https://github.com/Bhargav-Ponkiya/tillpause/blob/main/proof/README.md">measurements</a>. So the runs above were
+            recorded on a laptop.
           </p>
-          <pre><code>git clone https://github.com/Bhargav-Ponkiya/tillpause
-cd tillpause
-npm ci
-npm run setup
-npm run up
-npm run ask</code></pre>
         </div>
       </div>
     </section>

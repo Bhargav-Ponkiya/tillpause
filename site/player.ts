@@ -27,7 +27,7 @@ export function startPlayer(recordings: Recordings): void {
   const stations = STATIONS.map((name) => el('li', {}, el('span', { textContent: name }), el('small')));
   byId('stations').append(...stations);
   byId('recorded').textContent =
-    `These are recordings of real runs on local n8n with ${recordings.model}, made on ${recordings.recordedAt.slice(0, 10)}. ` +
+    `Recorded on local n8n with ${recordings.model} on ${recordings.recordedAt.slice(0, 10)}. ` +
     `The steps are slowed down so you can read them, and the wait for an answer is cut short. The times in the log are the real ones.`;
 
   for (const [i, pick] of PICKS.entries()) {
